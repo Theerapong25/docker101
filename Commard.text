@@ -1,0 +1,34 @@
+// chack version
+docker - v 
+//ใช้คำสั่งนี้เพื่อดูว่า Docker ได้ถูกติดตั้งและทำงานอย่างถูกต้องหรือไม่ 
+docker run hello world
+
+docker ps --all
+
+//ใช้คำสั่งนี้เพื่อตรวจสอบรายการอิมเมจที่มีอยู่ในเครื่องของคุณ
+docker images หรือ docker image ls
+docker run busybox  ping google.com //ใช้คำสั่งนี้เพื่อรันคอนเทนเนอร์จากอิมเมจ busybox และทำการ ping ไปยัง google.com เพื่อทดสอบการเชื่อมต่ออินเทอร์เน็ตภายในคอนเทนเนอร์
+docker stop <container_id> //ใช้คำสั่งนี้เพื่อหยุดคอนเทนเนอร์ที่กำลังทำงานอยู่ โดยแทนที่ <container_id> ด้วย ID ของคอนเทนเนอร์ที่คุณต้องการหยุด
+docker pull <image> //ใช้คำสั่งนี้เพื่อดาวน์โหลดอิมเมจ busybox จาก Docker Hub ลงในเครื่องของคุณ
+docker create <image>  //ใช้คำสั่งนี้เพื่อสร้างคอนเทนเนอร์จากอิมเมจ busybox โดยไม่เริ่มต้นคอนเทนเนอร์
+docker rm <container_id> //ใช้คำสั่งนี้เพื่อลบคอนเทนเนอร์ที่ไม่ต้องการ โดยแทนที่ <container_id> ด้วย ID ของคอนเทนเนอร์ที่คุณต้องการลบ
+docker system prune -a //ใช้คำสั่งนี้เพื่อลบอิมเมจที่ไม่ได้ใช้งาน คอนเทนเนอร์ที่หยุดทำงาน และข้อมูลอื่น ๆ ที่ไม่จำเป็น เพื่อเพิ่มพื้นที่ว่างในเครื่องของคุณc
+docker run nginx //ใช้คำสั่งนี้เพื่อรันคอนเทนเนอร์จากอิมเมจ nginx ซึ่งจะทำให้คุณสามารถเข้าถึงเว็บเซิร์ฟเวอร์ nginx ที่กำลังทำงานอยู่ภายในคอนเทนเนอร์ได้ผ่านทางพอร์ตที่กำหนดไว้
+docker exec -it <container_id> sh //ใช้คำสั่งนี้เพื่อเข้าสู่คอนเทนเนอร์ที่กำลังทำงานอยู่ โดยแทนที่ <container_id> ด้วย ID ของคอนเทนเนอร์ที่คุณต้องการเข้าสู่ และ sh เป็นคำสั่งสำหรับเปิด shell ภายในคอนเทนเนอร์
+docker exec -it <container_id> bash //ใช้คำสั่งนี้เพื่อออกจากคอนเทนเนอร์ที่คุณกำลังใช้งานอยู่ โดยแทนที่ <container_id> ด้วย ID ของคอนเทนเนอร์ที่คุณต้องการออกจาก และ bash เป็นคำสั่งสำหรับเปิด shell ภายในคอนเทนเนอร์
+cd /usr/share/nginx/html //ใช้คำสั่งนี้เพื่อเปลี่ยนไดเรกทอรีภายในคอนเทนเนอร์ไปยังตำแหน่งที่เก็บไฟล์ HTML ของ nginx
+cat index.html //ใช้คำสั่งนี้เพื่อแสดงเนื้อหาของไฟล์ index.html ที่อยู่ภายในคอนเทนเนอร์ nginx
+docker run -d -p 9000:80 nginx //ใช้คำสั่งนี้เพื่อรันคอนเทนเนอร์จากอิมเมจ nginx ในโหมด detached (-d) และทำการแมปพอร์ต 9000 ของเครื่องโฮสต์ไปยังพอร์ต 80 ของคอนเทนเนอร์ ซึ่งจะทำให้คุณสามารถเข้าถึงเว็บเซิร์ฟเวอร์ nginx ผ่านทางพอร์ต 9000 บนเครื่องโฮสต์ได้
+docker image inspect <image> //ใช้คำสั่งนี้เพื่อแสดงรายละเอียดของอิมเมจที่ระบุ โดยแทนที่ <image> ด้วยชื่อหรือ ID ของอิมเมจที่คุณต้องการตรวจสอบ
+docker image rm <image> //ใช้คำสั่งนี้เพื่อลบอิมเมจที่ไม่ต้องการ โดยแทนที่ <image> ด้วยชื่อหรือ ID ของอิมเมจที่คุณต้องการลบ
+docker pull wordpress //ใช้คำสั่งนี้เพื่อดาวน์โหลดอิมเมจ WordPress จาก Docker Hub ลงในเครื่องของคุณ
+docker pull mysql //ใช้คำสั่งนี้เพื่อดาวน์โหลดอิมเมจ MySQL จาก Docker Hub ลงในเครื่องของคุณ
+docker pull phpmyadmin //ใช้คำสั่งนี้เพื่อดาวน์โหลดอิมเมจ phpMyAdmin จาก Docker Hub ลงในเครื่องของคุณ
+docker network create wordpress //ใช้คำสั่งนี้เพื่อสร้างเครือข่าย Docker ที่ชื่อว่า wordpress-network ซึ่งจะใช้ในการเชื่อมต่อคอนเทนเนอร์ WordPress, MySQL และ phpMyAdmin เข้าด้วยกัน
+
+docker run --name mysql --network wordpress -e MYSQL_ROOT_PASSWORD=1111 -e MYSQL_DATABASE=wordpress_db -e MYSQL_USER=wordpress -e MYSQL_PASSWORD=wordpress -d mysql:5.7
+ 
+docker run --name pma --network wordpress -p 8888:80 -e PMA_ARBITRARY=1 -d phpmyadmin/phpmyadmin
+ 
+docker run -d --name wordpress --network wordpress -p 888:80 -e WORDPRESS_DB_HOST=mysql -e WORDPRESS_DB_USER=wordpress -e WORDPRESS_DB_PASSWORD=wordpress -e WORDPRESS_DB_NAME=wordpress_db wordpress
+ 
