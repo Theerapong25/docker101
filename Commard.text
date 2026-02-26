@@ -31,4 +31,22 @@ docker run --name mysql --network wordpress -e MYSQL_ROOT_PASSWORD=1111 -e MYSQL
 docker run --name pma --network wordpress -p 8888:80 -e PMA_ARBITRARY=1 -d phpmyadmin/phpmyadmin
  
 docker run -d --name wordpress --network wordpress -p 888:80 -e WORDPRESS_DB_HOST=mysql -e WORDPRESS_DB_USER=wordpress -e WORDPRESS_DB_PASSWORD=wordpress -e WORDPRESS_DB_NAME=wordpress_db wordpress
- 
+
+เเบบที่ 2 volume
+docker volume //ใช้คำสั่งนนี้เพื่อเเสดงรายการ volume ที่มีอยู่ในเครื่องของคุณ
+docker volume ls //ใช้คำสั่งนี้เพื่อเเสดงรายละเอียดของ volume ที่มีอยู่ในเครื่องของคุณ
+docker volume create wp_volume //ใช้คำสั่งนี้เพื่อสร้าง volume ที่ชื่อว่า wp_volume 
+docker volume create msql_volume //ใช้คำสั่งนี้เพื่อสร้าง volume ที่ชื่อว่า msql_volume
+docker volume rm  msql_volume //ใช้คำสั่งนี้เพื่อลบ volume ที่ชื่อว่า msql_volume
+docker volume rm  wp_volume //ใช้คำสั่งนี้เพื่อลบ volume ที่ชื่อว่า wp_volume
+docker container inspect wordpress //ใช้คำสั่งนี้เพื่อแสดงรายละเอียดของคอนเทนเนอร์ที่ชื่อว่า wordpress ซึ่งจะรวมถึงข้อมูลเกี่ยวกับ volume ที่ถูกเชื่อมต่อกับคอนเทนเนอร์นั้นด้วย
+volume/var/www/html
+docker run -d --name mysql02 --network wordpress02 -v mysql_volume:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=1111 -e MYSQL_DATABASE=wordpress02_db -e MYSQL_USER=wordpress -e MYSQL_PASSWORD=wordpress  mysql:5.7
+docker run -d --name wordpress02 --network wordpress02 -v wp_volume:/var/www/html -e WORDPRESS_DB_HOST=mysql02 -e WORDPRESS_DB_USER=wordpress -e WORDPRESS_DB_PASSWORD=wordpress -e WORDPRESS_DB_NAME=wordpress02_db -p 889:80 wordpress
+docker run --name pma02 --network wordpress02 -p 8889:80 -e PMA_ARBITRARY=1 -d phpmyadmin/phpmyadmin
+
+เเบบที่ 3 bindmount
+docker network create wordpress03
+docker run -d --name mysql03 --network wordpress03 -v C:\docker101\mysql:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=1111 -e MYSQL_DATABASE=wordpress03_db -e MYSQL_USER=wordpress -e MYSQL_PASSWORD=wordpress  mysql:5.7
+docker run -d --name wordpress03 --network wordpress03 -v C:\docker101\wp:/var/www/html -e WORDPRESS_DB_HOST=mysql03 -e WORDPRESS_DB_USER=wordpress -e WORDPRESS_DB_PASSWORD=wordpress -e WORDPRESS_DB_NAME=wordpress03_db -p 890:80 wordpress
+docker run --name pma03 --network wordpress03 -p 8890:80 -e PMA_ARBITRARY=1 -d phpmyadmin/phpmyadmin
